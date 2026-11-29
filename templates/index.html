@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Точное время и погода (NTP Россия)</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🕒 Точное время (NTP Россия)</h1>
+            <div id="time-block" class="time-card">
+                <div class="time-value">--:--:--</div>
+                <div class="date-value">--.--.----</div>
+            </div>
+        </header>
+
+        <section class="weather-section">
+            <h2>🌤️ Прогноз погоды</h2>
+            <div class="city-selector">
+                <input type="text" id="city-input" placeholder="Введите город" value="Москва">
+                <button id="get-weather-btn">Узнать погоду</button>
+            </div>
+            <div id="weather-result" class="weather-card">
+                <!-- динамически загружаемая погода -->
+                <div class="placeholder">Введите город и нажмите кнопку</div>
+            </div>
+        </section>
+
+        <footer>
+            <p>⏱️ Время получено с российских NTP-серверов (ntp1.vniiftri.ru и др.)<br>
+            📡 Погода — Open‑Meteo (бесплатно, без ключа)</p>
+        </footer>
+    </div>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

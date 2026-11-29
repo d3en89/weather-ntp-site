@@ -1,0 +1,14 @@
+[Unit]
+Description=Weather and NTP Time Flask App
+After=network.target
+
+[Service]
+User=www-data
+Group=www-data
+WorkingDirectory=/opt/weather-ntp-site
+ExecStart=/usr/bin/python3 /opt/weather-ntp-site/app.py
+Restart=always
+Environment="FLASK_ENV=production"
+
+[Install]
+WantedBy=multi-user.target
